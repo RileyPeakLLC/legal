@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Request an Appointment — AuraAI</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#faf8f3;--cream2:#f0ebe0;--cream3:#e3ddd0;
+  --ink:#1a1712;--ink2:#3d3a32;--ink3:#7a766a;
+  --gold:#b8903c;--gold2:#d4a843;--gold-light:#f5e9cc;
+  --teal:#2a7c6e;
+  --radius:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--cream);color:var(--ink2);
+  line-height:1.7;min-height:100vh;
+}
+.header{
+  background:var(--ink);padding:20px 32px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.logo{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--cream);letter-spacing:0.03em;}
+.logo span{color:var(--gold2);}
+.header-links{display:flex;gap:20px;}
+.header-links a{font-size:13px;color:rgba(255,255,255,0.5);text-decoration:none;}
+.header-links a:hover{color:var(--cream);}
+
+.wrap{max-width:620px;margin:0 auto;padding:48px 24px 64px;}
+
+h1{
+  font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:400;
+  color:var(--ink);margin-bottom:10px;line-height:1.15;text-align:center;
+}
+.sub{
+  font-size:15px;color:var(--ink3);text-align:center;
+  margin-bottom:36px;line-height:1.7;
+}
+
+.card{
+  background:#fff;border:1px solid var(--cream3);
+  border-radius:var(--radius);padding:32px;
+  box-shadow:0 2px 16px rgba(26,23,18,0.04);
+}
+
+.field{margin-bottom:18px;}
+label{
+  display:block;font-size:13px;font-weight:500;
+  color:var(--ink);margin-bottom:6px;
+}
+.req{color:var(--gold);}
+input[type=text],input[type=tel],input[type=email],select{
+  width:100%;padding:11px 14px;
+  background:var(--cream);border:1px solid var(--cream3);
+  border-radius:6px;font-size:15px;color:var(--ink);
+  font-family:'DM Sans',sans-serif;outline:none;
+  transition:border-color 0.15s;
+}
+input:focus,select:focus{border-color:var(--gold);}
+input::placeholder{color:var(--ink3);opacity:0.6;}
+
+.consent-box{
+  background:var(--cream);border:1px solid var(--cream3);
+  border-radius:8px;padding:18px;margin:24px 0 20px;
+}
+.consent-row{display:flex;gap:12px;align-items:flex-start;}
+input[type=checkbox]{
+  width:18px;height:18px;margin-top:2px;
+  flex-shrink:0;cursor:pointer;accent-color:var(--gold);
+}
+.consent-text{
+  font-size:13px;color:var(--ink2);line-height:1.65;
+}
+.consent-text a{color:var(--gold);text-decoration:underline;}
+.consent-text strong{color:var(--ink);font-weight:500;}
+
+.btn{
+  width:100%;padding:14px;
+  background:var(--ink);color:var(--cream);
+  border:none;border-radius:6px;
+  font-size:15px;font-weight:500;
+  font-family:'DM Sans',sans-serif;
+  cursor:pointer;transition:background 0.2s;
+  margin-top:4px;
+}
+.btn:hover{background:var(--gold);}
+.btn:disabled{background:var(--cream3);color:var(--ink3);cursor:not-allowed;}
+
+.fine{
+  font-size:12px;color:var(--ink3);
+  text-align:center;margin-top:18px;line-height:1.6;
+}
+.fine a{color:var(--gold);}
+
+.success{
+  display:none;text-align:center;padding:20px 0;
+}
+.success-mark{
+  width:56px;height:56px;border-radius:50%;
+  background:#e0f0ed;border:1px solid rgba(42,124,110,0.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;color:var(--teal);margin:0 auto 16px;
+}
+.success h2{
+  font-family:'Cormorant Garamond',serif;font-size:26px;
+  font-weight:400;color:var(--ink);margin-bottom:8px;
+}
+.success p{font-size:14px;color:var(--ink3);}
+
+.footer{
+  background:var(--ink);color:rgba(255,255,255,0.4);
+  padding:28px 32px;font-size:12px;text-align:center;
+}
+.footer a{color:var(--gold2);text-decoration:none;}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">Aura<span>AI</span></div>
+  <div class="header-links">
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <h1>Request an Appointment</h1>
+  <p class="sub">Tell us what you're interested in and we'll follow up shortly to get you scheduled.</p>
+
+  <div class="card">
+    <div id="form-view">
+      <div class="field">
+        <label>First name <span class="req">*</span></label>
+        <input type="text" id="first" placeholder="Jane" required>
+      </div>
+
+      <div class="field">
+        <label>Last name <span class="req">*</span></label>
+        <input type="text" id="last" placeholder="Smith" required>
+      </div>
+
+      <div class="field">
+        <label>Mobile phone number <span class="req">*</span></label>
+        <input type="tel" id="phone" placeholder="(555) 123-4567" required>
+      </div>
+
+      <div class="field">
+        <label>Email address</label>
+        <input type="email" id="email" placeholder="jane@example.com">
+      </div>
+
+      <div class="field">
+        <label>What are you interested in? <span class="req">*</span></label>
+        <select id="service">
+          <option value="">Select a service…</option>
+          <option>Botox</option>
+          <option>Dermal Filler</option>
+          <option>Hydrafacial</option>
+          <option>Laser Treatment</option>
+          <option>Chemical Peel</option>
+          <option>Other / Not sure yet</option>
+        </select>
+      </div>
+
+      <!-- CONSENT — this is the Call to Action carriers verify -->
+      <div class="consent-box">
+        <div class="consent-row">
+          <input type="checkbox" id="consent">
+          <label for="consent" class="consent-text" style="font-weight:400;margin:0;cursor:pointer;">
+            <strong>Yes, please text me.</strong> By checking this box, I agree to receive text messages from AuraAI and the med spa I am contacting regarding my inquiry, appointment scheduling, appointment reminders, and follow-ups.
+            <br><br>
+            Message frequency varies. Message and data rates may apply. Reply <strong>STOP</strong> at any time to opt out, or <strong>HELP</strong> for help. Mobile carriers are not liable for delayed or undelivered messages. Consent is not a condition of purchase.
+            <br><br>
+            See our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms &amp; Conditions</a>.
+          </label>
+        </div>
+      </div>
+
+      <button class="btn" id="submit-btn" onclick="submitForm()" disabled>Request My Appointment</button>
+
+      <p class="fine">
+        We will never share your mobile number with third parties for marketing purposes.
+      </p>
+    </div>
+
+    <!-- Success state -->
+    <div id="success-view" class="success">
+      <div class="success-mark">✓</div>
+      <h2>Thank you!</h2>
+      <p>We've received your request and will text you shortly to get you scheduled.</p>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  © 2026 RileyPeak LLC (AuraAI) · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms</a>
+</div>
+
+<script>
+// Enable the submit button only when consent is checked — carriers look for this.
+const consent = document.getElementById('consent');
+const btn = document.getElementById('submit-btn');
+
+consent.addEventListener('change', () => {
+  btn.disabled = !consent.checked;
+});
+
+function submitForm(){
+  const first = document.getElementById('first').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const service = document.getElementById('service').value;
+
+  if(!first || !phone || !service){
+    alert('Please fill in your name, phone number, and service of interest.');
+    return;
+  }
+  if(!consent.checked){
+    alert('Please agree to receive text messages to continue.');
+    return;
+  }
+
+  // Show the confirmation state.
+  document.getElementById('form-view').style.display = 'none';
+  document.getElementById('success-view').style.display = 'block';
+}
+</script>
+</body>
+</html>
