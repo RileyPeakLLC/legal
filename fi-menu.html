@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protection Plan Menu — AuraAI</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#faf8f3;--cream2:#f0ebe0;--cream3:#e3ddd0;
+  --ink:#1a1712;--ink2:#3d3a32;--ink3:#7a766a;
+  --gold:#b8903c;--gold2:#d4a843;
+  --teal:#2a7c6e;--teal-bg:#e0f0ed;
+  --red:#9c3b2e;
+  --radius:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink2);line-height:1.7;min-height:100vh;}
+
+/* ---------- chrome ---------- */
+.header{background:var(--ink);padding:20px 32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.logo{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--cream);letter-spacing:0.03em;}
+.logo span{color:var(--gold2);}
+.header-links{display:flex;gap:20px;}
+.header-links a{font-size:13px;color:rgba(255,255,255,0.5);text-decoration:none;}
+.header-links a:hover{color:var(--cream);}
+.footer{background:var(--ink);color:rgba(255,255,255,0.4);padding:28px 32px;font-size:12px;text-align:center;}
+.footer a{color:var(--gold2);text-decoration:none;}
+
+.wrap{max-width:1120px;margin:0 auto;padding:40px 24px 64px;}
+h1{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:400;color:var(--ink);margin-bottom:10px;line-height:1.15;text-align:center;}
+.sub{font-size:15px;color:var(--ink3);text-align:center;margin:0 auto 32px;line-height:1.7;max-width:620px;}
+h2{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:500;color:var(--ink);margin-bottom:4px;}
+
+/* ---------- stepper ---------- */
+.steps{display:flex;justify-content:center;gap:8px;margin-bottom:32px;flex-wrap:wrap;}
+.step{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink3);padding:6px 14px;border-radius:20px;border:1px solid transparent;}
+.step .dot{width:22px;height:22px;border-radius:50%;background:var(--cream3);color:var(--ink3);display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;}
+.step.active{color:var(--ink);border-color:var(--cream3);background:#fff;}
+.step.active .dot{background:var(--gold);color:#fff;}
+.step.done .dot{background:var(--teal);color:#fff;}
+
+/* ---------- cards & forms ---------- */
+.card{background:#fff;border:1px solid var(--cream3);border-radius:var(--radius);padding:28px;box-shadow:0 2px 16px rgba(26,23,18,0.04);margin-bottom:20px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;}
+.field{margin-bottom:2px;}
+label{display:block;font-size:13px;font-weight:500;color:var(--ink);margin-bottom:6px;}
+.hint{font-size:12px;color:var(--ink3);margin-top:4px;line-height:1.5;}
+.req{color:var(--gold);}
+input[type=text],input[type=number],input[type=date],select{width:100%;padding:11px 14px;background:var(--cream);border:1px solid var(--cream3);border-radius:6px;font-size:15px;color:var(--ink);font-family:'DM Sans',sans-serif;outline:none;transition:border-color 0.15s;}
+input:focus,select:focus{border-color:var(--gold);}
+input::placeholder{color:var(--ink3);opacity:0.6;}
+input.invalid{border-color:var(--red);background:#fdf4f2;}
+.checkline{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink2);margin-top:10px;}
+input[type=checkbox],input[type=radio]{width:18px;height:18px;margin-top:2px;flex-shrink:0;cursor:pointer;accent-color:var(--gold);}
+
+.btn{padding:13px 26px;background:var(--ink);color:var(--cream);border:none;border-radius:6px;font-size:15px;font-weight:500;font-family:'DM Sans',sans-serif;cursor:pointer;transition:background 0.2s;}
+.btn:hover{background:var(--gold);}
+.btn:disabled{background:var(--cream3);color:var(--ink3);cursor:not-allowed;}
+.btn.ghost{background:transparent;color:var(--ink2);border:1px solid var(--cream3);}
+.btn.ghost:hover{background:var(--cream2);color:var(--ink);}
+.btn.small{padding:9px 16px;font-size:13px;}
+.actions{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-top:24px;flex-wrap:wrap;}
+
+.notice{background:var(--cream);border-left:3px solid var(--gold);padding:14px 18px;font-size:13px;line-height:1.65;margin:0 0 24px;border-radius:0 6px 6px 0;}
+.notice strong{color:var(--ink);font-weight:500;}
+
+/* ---------- payment strip ---------- */
+.strip{display:flex;gap:1px;background:var(--cream3);border:1px solid var(--cream3);border-radius:var(--radius);overflow:hidden;margin-bottom:24px;}
+.strip div{flex:1;background:#fff;padding:14px 16px;min-width:120px;}
+.strip .k{font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink3);}
+.strip .v{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--ink);line-height:1.3;}
+
+/* ---------- menu columns ---------- */
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));gap:16px;align-items:stretch;}
+.col{background:#fff;border:1px solid var(--cream3);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s,box-shadow .15s,transform .15s;}
+.col.selected{border-color:var(--gold);box-shadow:0 6px 22px rgba(184,144,60,0.18);}
+.col-head{padding:18px;text-align:center;border-bottom:1px solid var(--cream3);background:var(--cream);}
+.col-name{font-family:'Cormorant Garamond',serif;font-size:23px;color:var(--ink);}
+.col-tag{font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink3);margin-top:2px;}
+.col-pay{font-family:'Cormorant Garamond',serif;font-size:34px;color:var(--ink);margin-top:10px;line-height:1.1;}
+.col-pay small{font-size:13px;font-family:'DM Sans',sans-serif;color:var(--ink3);}
+.col-delta{font-size:12px;color:var(--teal);margin-top:2px;}
+.col-list{list-style:none;padding:16px 18px;margin:0;flex:1;}
+/* Every column lists all products in catalog order; a fixed row height keeps
+   the same product on the same line across columns, so they compare by eye. */
+.col-list li{font-size:13px;line-height:1.5;padding:6px 0 6px 22px;position:relative;border-bottom:1px solid var(--cream2);
+  min-height:52px;display:flex;flex-direction:column;justify-content:center;}
+.col-list li:last-child{border-bottom:none;}
+.col-list li:before{content:"\2713";position:absolute;left:0;top:6px;color:var(--teal);font-size:12px;}
+.col-list li.off{color:var(--ink3);opacity:.55;}
+.col-list li.off:before{content:"\2014";color:var(--cream3);}
+.col-list .price{color:var(--ink3);}
+.col-foot{padding:0 18px 18px;}
+.col-foot .btn{width:100%;}
+.col-save{font-size:12px;color:var(--gold);text-align:center;padding:0 18px 10px;}
+
+/* ---------- a la carte ---------- */
+.prod{border:1px solid var(--cream3);border-radius:8px;padding:16px;margin-bottom:12px;background:#fff;}
+.prod.on{border-color:var(--gold);background:#fffdf8;}
+.prod-top{display:flex;gap:12px;align-items:flex-start;}
+.prod-body{flex:1;min-width:0;}
+.prod-name{font-size:15px;font-weight:500;color:var(--ink);}
+.prod-desc{font-size:13px;color:var(--ink3);line-height:1.55;margin-top:2px;}
+.prod-right{text-align:right;flex-shrink:0;}
+.prod-mo{font-family:'Cormorant Garamond',serif;font-size:21px;color:var(--ink);line-height:1.2;}
+.prod-mo small{font-family:'DM Sans',sans-serif;font-size:12px;color:var(--ink3);}
+.prod-cash{font-size:12px;color:var(--ink3);}
+.prod-opts{margin-top:12px;padding-top:12px;border-top:1px solid var(--cream2);}
+
+/* ---------- summary table ---------- */
+table{width:100%;border-collapse:collapse;font-size:14px;}
+th{text-align:left;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink3);font-weight:500;padding:8px 0;border-bottom:1px solid var(--cream3);}
+td{padding:9px 0;border-bottom:1px solid var(--cream2);vertical-align:top;}
+td.num,th.num{text-align:right;white-space:nowrap;}
+tr.total td{border-top:2px solid var(--cream3);border-bottom:none;font-weight:500;color:var(--ink);padding-top:12px;}
+.decl td{color:var(--ink3);}
+.pill{display:inline-block;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;padding:2px 9px;border-radius:12px;}
+.pill.acc{background:var(--teal-bg);color:var(--teal);}
+.pill.dec{background:var(--cream2);color:var(--ink3);}
+.sig{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--ink);border-bottom:1px solid var(--cream3);padding:4px 2px;}
+
+.success-mark{width:56px;height:56px;border-radius:50%;background:var(--teal-bg);border:1px solid rgba(42,124,110,0.3);display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--teal);margin:0 auto 16px;}
+.err{color:var(--red);font-size:13px;margin-top:10px;}
+.hidden{display:none !important;}
+
+@media (max-width:640px){
+  .wrap{padding:28px 16px 48px;}
+  h1{font-size:30px;}
+  .strip{flex-wrap:wrap;}
+  .card{padding:20px;}
+}
+@media print{
+  .header,.footer,.steps,.actions,.noprint{display:none !important;}
+  body{background:#fff;}
+  .card{box-shadow:none;border-color:#ccc;page-break-inside:avoid;}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">Aura<span>AI</span></div>
+  <div class="header-links">
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <h1 id="page-title">Protection Plan Menu</h1>
+  <p class="sub" id="page-sub">Review the coverage options available for your vehicle, compare them side by side, and choose the package that fits you best.</p>
+
+  <div class="steps" id="steps"></div>
+
+  <!-- ============ STEP 1: DEAL SETUP ============ -->
+  <section id="step-deal">
+    <div class="card">
+      <h2>Deal Structure</h2>
+      <p class="hint" style="margin-bottom:20px;">Enter the terms of the sale. Every figure on the menu is calculated from these numbers, so you can see exactly how each option affects the monthly payment.</p>
+
+      <div class="grid">
+        <div class="field">
+          <label for="customerName">Customer name <span class="req">*</span></label>
+          <input type="text" id="customerName" placeholder="Jane Smith" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="vehicle">Vehicle</label>
+          <input type="text" id="vehicle" placeholder="2026 Toyota Camry XSE">
+        </div>
+        <div class="field">
+          <label for="stockNo">Stock / deal number</label>
+          <input type="text" id="stockNo" placeholder="A24187">
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top:18px;">
+        <div class="field">
+          <label for="price">Selling price <span class="req">*</span></label>
+          <input type="number" id="price" min="0" step="1" placeholder="34500">
+        </div>
+        <div class="field">
+          <label for="cashDown">Cash down</label>
+          <input type="number" id="cashDown" min="0" step="1" placeholder="3000">
+        </div>
+        <div class="field">
+          <label for="rebate">Rebates / incentives</label>
+          <input type="number" id="rebate" min="0" step="1" placeholder="500">
+        </div>
+        <div class="field">
+          <label for="tradeAllowance">Trade allowance</label>
+          <input type="number" id="tradeAllowance" min="0" step="1" placeholder="9000">
+        </div>
+        <div class="field">
+          <label for="tradePayoff">Trade payoff</label>
+          <input type="number" id="tradePayoff" min="0" step="1" placeholder="6500">
+          <div class="hint">Amount still owed on the trade-in.</div>
+        </div>
+        <div class="field">
+          <label for="apr">APR (%) <span class="req">*</span></label>
+          <input type="number" id="apr" min="0" max="40" step="0.01" placeholder="7.49">
+        </div>
+        <div class="field">
+          <label for="term">Term (months) <span class="req">*</span></label>
+          <select id="term">
+            <option value="36">36 months</option>
+            <option value="48">48 months</option>
+            <option value="60">60 months</option>
+            <option value="72" selected>72 months</option>
+            <option value="84">84 months</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="taxRate">Sales tax rate (%)</label>
+          <input type="number" id="taxRate" min="0" max="20" step="0.001" placeholder="6.25">
+        </div>
+        <div class="field">
+          <label for="docFee">Doc fee</label>
+          <input type="number" id="docFee" min="0" step="1" placeholder="399">
+        </div>
+        <div class="field">
+          <label for="otherFees">Title, registration &amp; other fees</label>
+          <input type="number" id="otherFees" min="0" step="1" placeholder="425">
+        </div>
+      </div>
+
+      <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--cream2);">
+        <label style="margin-bottom:8px;">Tax handling</label>
+        <label class="checkline" for="tradeTaxCredit" style="font-weight:400;">
+          <input type="checkbox" id="tradeTaxCredit" checked>
+          <span>Trade-in reduces the taxable amount (tax credit on trade)</span>
+        </label>
+        <label class="checkline" for="taxProducts" style="font-weight:400;">
+          <input type="checkbox" id="taxProducts">
+          <span>Protection products are taxable in this jurisdiction</span>
+        </label>
+        <div class="hint" style="margin-top:8px;">Tax treatment varies by state — set these to match your jurisdiction.</div>
+      </div>
+
+      <div id="deal-err" class="err hidden"></div>
+
+      <div class="actions">
+        <button class="btn ghost small" id="btn-sample">Load sample deal</button>
+        <button class="btn" id="btn-to-menu">Continue to menu &rarr;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STEP 2: MENU ============ -->
+  <section id="step-menu" class="hidden">
+    <div class="notice">
+      <strong>Every customer sees this same menu.</strong> All products shown are offered to all customers at the same prices. Your purchase of any of these products is <strong>optional</strong> and is not required to buy or lease the vehicle, and is not a condition of financing or credit approval. Payments shown are estimates for comparison only and are not a contract.
+    </div>
+
+    <div class="strip" id="menu-strip"></div>
+
+    <div class="menu" id="menu-cols"></div>
+
+    <div class="card" style="margin-top:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+        <div>
+          <h2 style="margin-bottom:2px;">Build your own</h2>
+          <p class="hint">Prefer to pick coverage individually? Choose exactly what you want and skip the rest.</p>
+        </div>
+        <button class="btn ghost small" id="btn-toggle-custom">Choose individually</button>
+      </div>
+      <div id="custom-panel" class="hidden" style="margin-top:20px;"></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn ghost" id="btn-back-deal">&larr; Deal structure</button>
+      <button class="btn" id="btn-to-review">Review my selections &rarr;</button>
+    </div>
+  </section>
+
+  <!-- ============ STEP 3: REVIEW & ACCEPT ============ -->
+  <section id="step-review" class="hidden">
+    <div class="card" id="review-card"></div>
+
+    <div class="card">
+      <h2>Acknowledgement &amp; Acceptance</h2>
+      <p class="hint" style="margin-bottom:18px;">Please confirm the selections above before we prepare your paperwork.</p>
+
+      <label class="checkline" for="ack-optional" style="font-weight:400;">
+        <input type="checkbox" id="ack-optional">
+        <span>I understand that each product above is <strong>optional</strong>, that I am not required to purchase any of them to buy or finance this vehicle, and that the prices and payments shown are estimates subject to final lender approval and the signed retail installment contract.</span>
+      </label>
+
+      <label class="checkline" for="ack-declined" style="font-weight:400;">
+        <input type="checkbox" id="ack-declined">
+        <span id="ack-declined-text">I acknowledge that the products I did not select have been offered to me and I am declining them.</span>
+      </label>
+
+      <div class="grid" style="margin-top:20px;">
+        <div class="field">
+          <label for="sigName">Type your full name to confirm <span class="req">*</span></label>
+          <input type="text" id="sigName" placeholder="Jane Smith" autocomplete="name">
+          <div class="hint">Typing your name records your selections. It is not a substitute for the contracts you will sign.</div>
+        </div>
+        <div class="field">
+          <label for="sigDate">Date</label>
+          <input type="date" id="sigDate">
+        </div>
+      </div>
+
+      <div id="review-err" class="err hidden"></div>
+
+      <div class="actions">
+        <button class="btn ghost" id="btn-back-menu">&larr; Back to menu</button>
+        <button class="btn" id="btn-confirm">Confirm my selections</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STEP 4: CONFIRMATION ============ -->
+  <section id="step-done" class="hidden">
+    <div class="card">
+      <div class="noprint" style="text-align:center;margin-bottom:8px;">
+        <div class="success-mark">&#10003;</div>
+        <h2 style="text-align:center;">Selections confirmed</h2>
+        <p class="hint" style="text-align:center;">A copy of this summary has been prepared for your file. Your finance manager will review it with you before anything is signed.</p>
+      </div>
+      <div id="done-card"></div>
+      <div class="actions noprint">
+        <button class="btn ghost" id="btn-restart">Start a new deal</button>
+        <div style="display:flex;gap:12px;">
+          <button class="btn ghost" id="btn-download">Download summary</button>
+          <button class="btn" id="btn-print">Print</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="selftest"></div>
+</div>
+
+<div class="footer">
+  &copy; 2026 RileyPeak LLC (AuraAI) &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms</a>
+</div>
+
+<script>
+"use strict";
+/* =========================================================================
+   F&I Protection Plan Menu
+   Single-page, dependency-free. Three layers, kept separate on purpose:
+     1. CATALOG  — the products and packages a store offers (data only)
+     2. FINANCE  — pure functions: no DOM, no state, unit-testable
+     3. UI       — state, rendering, and event wiring
+   ========================================================================= */
+
+/* ------------------------------ 1. CATALOG ------------------------------ */
+/* To re-price the store, edit this block and nothing else.
+   Each product has one or more coverage options ("variants"). */
+var PRODUCTS = [
+  {
+    id: 'vsc',
+    name: 'Vehicle Service Contract',
+    desc: 'Covers mechanical breakdown of major components after the factory warranty ends. $100 deductible, transferable, nationwide repair network.',
+    variants: [
+      { id: 'vsc36', label: '36 months / 36,000 miles', price: 1495 },
+      { id: 'vsc60', label: '60 months / 60,000 miles', price: 1995 },
+      { id: 'vsc72', label: '72 months / 75,000 miles', price: 2395 }
+    ]
+  },
+  {
+    id: 'gap',
+    name: 'GAP Waiver',
+    desc: 'If the vehicle is totaled or stolen, GAP covers the difference between what insurance pays and what you still owe.',
+    variants: [ { id: 'gap1', label: 'Term of loan', price: 895 } ]
+  },
+  {
+    id: 'tirewheel',
+    name: 'Tire &amp; Wheel Protection',
+    desc: 'Repair or replacement of tires and wheels damaged by road hazards, including mounting, balancing and road service.',
+    variants: [
+      { id: 'tw36', label: '36 months', price: 795 },
+      { id: 'tw60', label: '60 months', price: 1095 }
+    ]
+  },
+  {
+    id: 'maintenance',
+    name: 'Prepaid Maintenance',
+    desc: 'Factory-scheduled oil changes, filters, rotations and inspections at today&rsquo;s prices.',
+    variants: [
+      { id: 'pm2', label: '2 years / 5 visits', price: 595 },
+      { id: 'pm4', label: '4 years / 10 visits', price: 995 }
+    ]
+  },
+  {
+    id: 'dentding',
+    name: 'Dent &amp; Ding Repair',
+    desc: 'Unlimited paintless repair of door dings and minor dents that do not break the paint surface.',
+    variants: [ { id: 'dd60', label: '60 months', price: 695 } ]
+  },
+  {
+    id: 'appearance',
+    name: 'Paint &amp; Interior Protection',
+    desc: 'Sealant and fabric/leather treatment with coverage for stains, tears, burns and paint damage from environmental fallout.',
+    variants: [ { id: 'ap60', label: '60 months', price: 795 } ]
+  },
+  {
+    id: 'keyreplace',
+    name: 'Key Replacement',
+    desc: 'Replaces lost, stolen or damaged smart keys and fobs, including cutting and programming.',
+    variants: [ { id: 'kr60', label: '60 months, up to 2 keys', price: 395 } ]
+  },
+  {
+    id: 'theft',
+    name: 'Theft Protection',
+    desc: 'VIN etching plus a benefit paid toward your replacement vehicle if this one is stolen and not recovered.',
+    variants: [ { id: 'th60', label: '60 months', price: 299 } ]
+  }
+];
+
+/* Packages are the menu columns, richest first. `items` maps product id ->
+   variant id. `discountPct` is the bundle savings off the a-la-carte total. */
+var PACKAGES = [
+  {
+    id: 'platinum', name: 'Platinum', tag: 'Complete coverage', discountPct: 10,
+    items: { vsc:'vsc72', gap:'gap1', tirewheel:'tw60', maintenance:'pm4', dentding:'dd60', appearance:'ap60', keyreplace:'kr60', theft:'th60' }
+  },
+  {
+    id: 'gold', name: 'Gold', tag: 'Most popular', discountPct: 7,
+    items: { vsc:'vsc60', gap:'gap1', tirewheel:'tw36', maintenance:'pm2', dentding:'dd60' }
+  },
+  {
+    id: 'silver', name: 'Silver', tag: 'Core protection', discountPct: 4,
+    items: { vsc:'vsc36', gap:'gap1', keyreplace:'kr60' }
+  },
+  {
+    id: 'essential', name: 'Essential', tag: 'Loan protection only', discountPct: 0,
+    items: { gap:'gap1' }
+  }
+];
+
+/* ------------------------------ 2. FINANCE ------------------------------ */
+var FI = (function () {
+
+  function round2(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
+  function num(v) { var n = parseFloat(v); return isFinite(n) ? n : 0; }
+
+  /* Standard amortized payment, unrounded. Handles the 0% case, which the
+     general formula divides by zero on. Kept raw so that differences between
+     two payments are taken before rounding — rounding first can leave the
+     "difference" line a cent off the per-product figures beside it. */
+  function paymentRaw(principal, aprPct, months) {
+    if (!(principal > 0) || !(months > 0)) return 0;
+    var r = aprPct / 100 / 12;
+    if (r === 0) return principal / months;
+    return (principal * r) / (1 - Math.pow(1 + r, -months));
+  }
+
+  function monthlyPayment(principal, aprPct, months) {
+    return round2(paymentRaw(principal, aprPct, months));
+  }
+
+  function findProduct(id) {
+    for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === id) return PRODUCTS[i];
+    return null;
+  }
+  function findVariant(product, variantId) {
+    if (!product) return null;
+    for (var i = 0; i < product.variants.length; i++) {
+      if (product.variants[i].id === variantId) return product.variants[i];
+    }
+    return null;
+  }
+  function findPackage(id) {
+    for (var i = 0; i < PACKAGES.length; i++) if (PACKAGES[i].id === id) return PACKAGES[i];
+    return null;
+  }
+
+  /* selections: { productId: variantId }. Returns ordered line items so the
+     review page and the menu always list products in catalog order. */
+  function lines(selections) {
+    var out = [];
+    for (var i = 0; i < PRODUCTS.length; i++) {
+      var p = PRODUCTS[i];
+      var vid = selections[p.id];
+      if (!vid) continue;
+      var v = findVariant(p, vid);
+      if (v) out.push({ id: p.id, name: p.name, variantId: v.id, coverage: v.label, price: v.price });
+    }
+    return out;
+  }
+
+  function declined(selections) {
+    var out = [];
+    for (var i = 0; i < PRODUCTS.length; i++) {
+      if (!selections[PRODUCTS[i].id]) out.push({ id: PRODUCTS[i].id, name: PRODUCTS[i].name });
+    }
+    return out;
+  }
+
+  function itemsToSelections(items) {
+    var s = {};
+    for (var k in items) if (Object.prototype.hasOwnProperty.call(items, k)) s[k] = items[k];
+    return s;
+  }
+
+  /* The whole deal, computed from scratch every time. Cheap, and it means
+     there is exactly one place where money is added up. */
+  function compute(deal, selections, discountPct) {
+    var items = lines(selections || {});
+    var gross = 0;
+    for (var i = 0; i < items.length; i++) gross += items[i].price;
+    var discount = round2(gross * (num(discountPct) / 100));
+    var productsNet = round2(gross - discount);
+
+    var price = num(deal.price);
+    var tradeAllowance = num(deal.tradeAllowance);
+    var tradePayoff = num(deal.tradePayoff);
+    var cashDown = num(deal.cashDown);
+    var rebate = num(deal.rebate);
+    var fees = round2(num(deal.docFee) + num(deal.otherFees));
+    var rate = num(deal.taxRate) / 100;
+
+    var taxableBase = deal.tradeTaxCredit ? Math.max(0, price - tradeAllowance) : price;
+    var taxOnVehicle = round2(taxableBase * rate);
+    var taxOnProducts = deal.taxProducts ? round2(productsNet * rate) : 0;
+    var salesTax = round2(taxOnVehicle + taxOnProducts);
+
+    var netTrade = round2(tradeAllowance - tradePayoff); // negative = upside down
+
+    function financedFor(prodAmount, prodTax) {
+      var amt = price + fees + taxOnVehicle + prodTax + prodAmount - cashDown - rebate - netTrade;
+      return Math.max(0, round2(amt));
+    }
+
+    var term = Math.round(num(deal.term));
+    var apr = num(deal.apr);
+
+    var amountFinanced = financedFor(productsNet, taxOnProducts);
+    var baseFinanced = financedFor(0, 0);
+    var payRaw = paymentRaw(amountFinanced, apr, term);
+    var baseRaw = paymentRaw(baseFinanced, apr, term);
+    var payment = round2(payRaw);
+    var basePayment = round2(baseRaw);
+
+    return {
+      items: items,
+      declined: declined(selections || {}),
+      gross: round2(gross),
+      discount: discount,
+      productsNet: productsNet,
+      fees: fees,
+      taxOnVehicle: taxOnVehicle,
+      taxOnProducts: taxOnProducts,
+      salesTax: salesTax,
+      netTrade: netTrade,
+      taxableBase: round2(taxableBase),
+      amountFinanced: amountFinanced,
+      baseFinanced: baseFinanced,
+      payment: payment,
+      basePayment: basePayment,
+      paymentDelta: round2(payRaw - baseRaw),
+      financeCharge: round2(payment * term - amountFinanced),
+      totalOfPayments: round2(payment * term)
+    };
+  }
+
+  /* Payment is linear in principal, so a product's standalone monthly cost is
+     exactly its marginal cost when added to any deal at the same rate/term. */
+  function monthlyCostOf(deal, price) {
+    var p = price * (deal.taxProducts ? 1 + num(deal.taxRate) / 100 : 1);
+    return monthlyPayment(p, num(deal.apr), Math.round(num(deal.term)));
+  }
+
+  return {
+    round2: round2, num: num,
+    monthlyPayment: monthlyPayment,
+    monthlyCostOf: monthlyCostOf,
+    compute: compute,
+    lines: lines, declined: declined,
+    findProduct: findProduct, findVariant: findVariant, findPackage: findPackage,
+    itemsToSelections: itemsToSelections
+  };
+})();
+
+/* -------------------------------- 3. UI -------------------------------- */
+var STORE_KEY = 'auraai.fimenu.v1';
+var STEPS = ['deal', 'menu', 'review', 'done'];
+
+var state = {
+  step: 'deal',
+  deal: {
+    customerName: '', vehicle: '', stockNo: '',
+    price: 0, cashDown: 0, rebate: 0, tradeAllowance: 0, tradePayoff: 0,
+    apr: 0, term: 72, taxRate: 0, docFee: 0, otherFees: 0,
+    tradeTaxCredit: true, taxProducts: false
+  },
+  mode: 'package',          // 'package' | 'custom'
+  packageId: null,
+  selections: {},           // productId -> variantId
+  customOpen: false,
+  signature: { name: '', date: '' }
+};
+
+var money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2 });
+var money0 = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+function fmt(n) { return money.format(n || 0); }
+function fmt0(n) { return money0.format(n || 0); }
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+/* ---- persistence: a deal in progress survives a refresh ---- */
+function save() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      deal: state.deal, mode: state.mode, packageId: state.packageId,
+      selections: state.selections, step: state.step === 'done' ? 'review' : state.step
+    }));
+  } catch (e) { /* private browsing — not worth interrupting the customer */ }
+}
+function restore() {
+  try {
+    var raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return;
+    var d = JSON.parse(raw);
+    if (d && d.deal) {
+      for (var k in state.deal) if (Object.prototype.hasOwnProperty.call(d.deal, k)) state.deal[k] = d.deal[k];
+      state.mode = d.mode || 'package';
+      state.packageId = d.packageId || null;
+      state.selections = d.selections || {};
+      state.step = STEPS.indexOf(d.step) >= 0 ? d.step : 'deal';
+      if (state.step === 'review' && !FI.lines(state.selections).length && !state.packageId) state.step = 'menu';
+    }
+  } catch (e) { /* corrupt or unavailable storage — start fresh */ }
+}
+
+function currentDiscount() {
+  if (state.mode !== 'package' || !state.packageId) return 0;
+  var pkg = FI.findPackage(state.packageId);
+  return pkg ? pkg.discountPct : 0;
+}
+function currentDeal() { return FI.compute(state.deal, state.selections, currentDiscount()); }
+
+/* ---- deal form <-> state ---- */
+var TEXT_FIELDS = ['customerName', 'vehicle', 'stockNo'];
+var NUM_FIELDS = ['price', 'cashDown', 'rebate', 'tradeAllowance', 'tradePayoff', 'apr', 'taxRate', 'docFee', 'otherFees'];
+var CHK_FIELDS = ['tradeTaxCredit', 'taxProducts'];
+
+function readDealForm() {
+  TEXT_FIELDS.forEach(function (f) { state.deal[f] = $(f).value.trim(); });
+  NUM_FIELDS.forEach(function (f) { state.deal[f] = FI.num($(f).value); });
+  CHK_FIELDS.forEach(function (f) { state.deal[f] = $(f).checked; });
+  state.deal.term = parseInt($('term').value, 10) || 72;
+}
+function writeDealForm() {
+  TEXT_FIELDS.forEach(function (f) { $(f).value = state.deal[f] || ''; });
+  NUM_FIELDS.forEach(function (f) { $(f).value = state.deal[f] ? state.deal[f] : ''; });
+  CHK_FIELDS.forEach(function (f) { $(f).checked = !!state.deal[f]; });
+  $('term').value = String(state.deal.term);
+}
+
+function validateDeal() {
+  readDealForm();
+  var problems = [];
+  ['customerName', 'price', 'apr'].forEach(function (f) { $(f).classList.remove('invalid'); });
+
+  if (!state.deal.customerName) { problems.push('a customer name'); $('customerName').classList.add('invalid'); }
+  if (!(state.deal.price > 0)) { problems.push('a selling price greater than zero'); $('price').classList.add('invalid'); }
+  if (!(state.deal.apr >= 0) || state.deal.apr > 40) { problems.push('an APR between 0 and 40'); $('apr').classList.add('invalid'); }
+
+  var err = $('deal-err');
+  if (problems.length) {
+    err.textContent = 'Please enter ' + problems.join(', ') + '.';
+    err.classList.remove('hidden');
+    return false;
+  }
+  err.classList.add('hidden');
+  return true;
+}
+
+/* ---- navigation ---- */
+function go(step) {
+  state.step = step;
+  STEPS.forEach(function (s) { $('step-' + s).classList.toggle('hidden', s !== step); });
+  renderSteps();
+  if (step === 'menu') renderMenu();
+  if (step === 'review') renderReview();
+  if (step === 'done') renderDone();
+  save();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderSteps() {
+  var labels = [['deal', 'Deal'], ['menu', 'Menu'], ['review', 'Review'], ['done', 'Confirm']];
+  var at = STEPS.indexOf(state.step);
+  $('steps').innerHTML = labels.map(function (l, i) {
+    var cls = i === at ? 'step active' : (i < at ? 'step done' : 'step');
+    var mark = i < at ? '&#10003;' : (i + 1);
+    return '<div class="' + cls + '"><span class="dot">' + mark + '</span>' + l[1] + '</div>';
+  }).join('');
+}
+
+/* ---- step 2: menu ---- */
+function renderMenu() {
+  var d = currentDeal();
+  var base = FI.compute(state.deal, {}, 0);
+
+  $('menu-strip').innerHTML =
+    strip('Vehicle', state.deal.vehicle || '&mdash;') +
+    strip('Term', state.deal.term + ' mo @ ' + state.deal.apr + '%') +
+    strip('Payment before options', fmt(base.payment) + ' <small>/mo</small>') +
+    strip('Your payment', '<span style="color:var(--gold)">' + fmt(d.payment) + '</span> <small>/mo</small>');
+
+  $('menu-cols').innerHTML = PACKAGES.map(function (pkg) {
+    var sel = FI.itemsToSelections(pkg.items);
+    var c = FI.compute(state.deal, sel, pkg.discountPct);
+    var isSel = state.mode === 'package' && state.packageId === pkg.id;
+
+    var list = PRODUCTS.map(function (p) {
+      var vid = pkg.items[p.id];
+      if (!vid) return '<li class="off">' + p.name + '</li>';
+      var v = FI.findVariant(p, vid);
+      return '<li>' + p.name + '<br><span class="price">' + v.label + '</span></li>';
+    }).join('');
+
+    return '<div class="col' + (isSel ? ' selected' : '') + '">' +
+      '<div class="col-head">' +
+        '<div class="col-name">' + pkg.name + '</div>' +
+        '<div class="col-tag">' + pkg.tag + '</div>' +
+        '<div class="col-pay">' + fmt(c.payment) + ' <small>/mo</small></div>' +
+        '<div class="col-delta">' + (c.paymentDelta > 0 ? '+' + fmt(c.paymentDelta) + ' over base payment' : 'Same as base payment') + '</div>' +
+      '</div>' +
+      '<ul class="col-list">' + list + '</ul>' +
+      /* always rendered, so the buttons line up across columns */
+      '<div class="col-save">' + (c.discount > 0 ? 'Package savings ' + fmt0(c.discount) : '&nbsp;') + '</div>' +
+      '<div class="col-foot">' +
+        '<button class="btn ' + (isSel ? '' : 'ghost ') + 'small" data-pkg="' + pkg.id + '">' +
+          (isSel ? '&#10003; Selected' : 'Select ' + pkg.name) +
+        '</button>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+
+  Array.prototype.forEach.call($('menu-cols').querySelectorAll('[data-pkg]'), function (b) {
+    b.addEventListener('click', function () { selectPackage(b.getAttribute('data-pkg')); });
+  });
+
+  $('custom-panel').classList.toggle('hidden', !state.customOpen);
+  $('btn-toggle-custom').textContent = state.customOpen ? 'Hide individual options' : 'Choose individually';
+  if (state.customOpen) renderCustom();
+}
+
+function strip(k, v) { return '<div><div class="k">' + k + '</div><div class="v">' + v + '</div></div>'; }
+
+function selectPackage(id) {
+  var pkg = FI.findPackage(id);
+  if (!pkg) return;
+  state.mode = 'package';
+  state.packageId = id;
+  state.selections = FI.itemsToSelections(pkg.items);
+  save();
+  renderMenu();
+}
+
+function renderCustom() {
+  var html = '<p class="hint" style="margin-bottom:16px;">Monthly figures below are calculated at ' +
+    state.deal.apr + '% over ' + state.deal.term + ' months. Choosing individually forgoes package savings.</p>';
+
+  html += PRODUCTS.map(function (p) {
+    var chosen = state.selections[p.id] || '';
+    var v = FI.findVariant(p, chosen);
+    var showPrice = v ? v.price : p.variants[0].price;
+    var mo = FI.monthlyCostOf(state.deal, showPrice);
+
+    var opts = '';
+    if (p.variants.length > 1) {
+      opts = '<div class="prod-opts"><label for="var-' + p.id + '">Coverage level</label>' +
+        '<select id="var-' + p.id + '" data-var="' + p.id + '">' +
+        p.variants.map(function (vr) {
+          return '<option value="' + vr.id + '"' + (vr.id === chosen ? ' selected' : '') + '>' +
+            vr.label + ' &mdash; ' + fmt0(vr.price) + ' (' + fmt(FI.monthlyCostOf(state.deal, vr.price)) + '/mo)</option>';
+        }).join('') + '</select></div>';
+    }
+
+    return '<div class="prod' + (chosen ? ' on' : '') + '">' +
+      '<div class="prod-top">' +
+        '<input type="checkbox" id="chk-' + p.id + '" data-prod="' + p.id + '"' + (chosen ? ' checked' : '') + '>' +
+        '<div class="prod-body">' +
+          '<label class="prod-name" for="chk-' + p.id + '" style="margin:0;cursor:pointer;">' + p.name + '</label>' +
+          '<div class="prod-desc">' + p.desc + '</div>' +
+        '</div>' +
+        '<div class="prod-right">' +
+          '<div class="prod-mo">' + fmt(mo) + ' <small>/mo</small></div>' +
+          '<div class="prod-cash">' + fmt0(showPrice) + '</div>' +
+        '</div>' +
+      '</div>' + (chosen ? opts : '') +
+    '</div>';
+  }).join('');
+
+  var d = currentDeal();
+  html += '<div class="strip" style="margin:20px 0 0;">' +
+    strip('Options selected', d.items.length + ' of ' + PRODUCTS.length) +
+    strip('Added to the deal', fmt0(d.productsNet)) +
+    strip('Payment', fmt(d.payment) + ' <small>/mo</small>') +
+    '</div>';
+
+  var panel = $('custom-panel');
+  panel.innerHTML = html;
+
+  Array.prototype.forEach.call(panel.querySelectorAll('[data-prod]'), function (cb) {
+    cb.addEventListener('change', function () { toggleProduct(cb.getAttribute('data-prod'), cb.checked); });
+  });
+  Array.prototype.forEach.call(panel.querySelectorAll('[data-var]'), function (sl) {
+    sl.addEventListener('change', function () {
+      state.selections[sl.getAttribute('data-var')] = sl.value;
+      goCustom();
+    });
+  });
+}
+
+/* Any hand edit drops the package label — the customer is now a-la-carte,
+   and quietly keeping a package discount on a modified set would be wrong. */
+function goCustom() {
+  state.mode = 'custom';
+  state.packageId = null;
+  save();
+  renderMenu();
+}
+
+function toggleProduct(id, on) {
+  var p = FI.findProduct(id);
+  if (!p) return;
+  if (on) state.selections[id] = state.selections[id] || p.variants[0].id;
+  else delete state.selections[id];
+  goCustom();
+}
+
+/* ---- step 3: review ---- */
+function renderReview() {
+  var d = currentDeal();
+  var pkg = state.packageId ? FI.findPackage(state.packageId) : null;
+
+  var rows = d.items.map(function (it) {
+    return '<tr><td><strong>' + it.name + '</strong><br><span class="hint">' + it.coverage + '</span></td>' +
+      '<td class="num">' + fmt(it.price) + '</td>' +
+      '<td class="num">' + fmt(FI.monthlyCostOf(state.deal, it.price)) + '</td>' +
+      '<td class="num"><span class="pill acc">Accepted</span></td></tr>';
+  }).join('');
+
+  var declRows = d.declined.map(function (x) {
+    return '<tr class="decl"><td>' + x.name + '</td><td class="num">&mdash;</td><td class="num">&mdash;</td>' +
+      '<td class="num"><span class="pill dec">Declined</span></td></tr>';
+  }).join('');
+
+  var html =
+    '<h2>' + (pkg ? pkg.name + ' Package' : 'Your Selections') + '</h2>' +
+    '<p class="hint" style="margin-bottom:20px;">' + esc(state.deal.customerName) +
+      (state.deal.vehicle ? ' &middot; ' + esc(state.deal.vehicle) : '') +
+      (state.deal.stockNo ? ' &middot; Stock ' + esc(state.deal.stockNo) : '') + '</p>' +
+    '<table><thead><tr><th>Product</th><th class="num">Price</th><th class="num">Per month</th><th class="num">Status</th></tr></thead><tbody>' +
+      (rows || '<tr><td colspan="4" class="hint">No optional products selected.</td></tr>') +
+      declRows +
+    '</tbody></table>';
+
+  if (d.discount > 0) {
+    html += '<p style="margin-top:12px;color:var(--gold);font-size:14px;">' + pkg.name +
+      ' package savings applied: &minus;' + fmt(d.discount) + '</p>';
+  }
+
+  html += '<h2 style="margin-top:28px;">Deal Recap</h2>' +
+    '<table><tbody>' +
+      recap('Selling price', d0(state.deal.price)) +
+      recap('Doc, title &amp; registration fees', d.fees) +
+      recap('Sales tax', d.salesTax) +
+      recap('Optional protection products', d.productsNet) +
+      recap('Cash down', -d0(state.deal.cashDown)) +
+      recap('Rebates / incentives', -d0(state.deal.rebate)) +
+      recap('Net trade equity', -d.netTrade) +
+      '<tr class="total"><td>Amount financed</td><td class="num">' + fmt(d.amountFinanced) + '</td></tr>' +
+    '</tbody></table>' +
+    '<div class="strip" style="margin-top:20px;">' +
+      strip('Term', state.deal.term + ' mo @ ' + state.deal.apr + '%') +
+      strip('Payment without options', fmt(d.basePayment) + ' <small>/mo</small>') +
+      strip('Your payment', '<span style="color:var(--gold)">' + fmt(d.payment) + '</span> <small>/mo</small>') +
+      strip('Difference', (d.paymentDelta > 0 ? '+' : '') + fmt(d.paymentDelta) + ' <small>/mo</small>') +
+    '</div>' +
+    '<p class="hint" style="margin-top:14px;">Total of payments ' + fmt(d.totalOfPayments) +
+      ' &middot; finance charge ' + fmt(d.financeCharge) +
+      '. Estimates only, based on the figures entered; final terms are set by the signed retail installment contract.</p>';
+
+  $('review-card').innerHTML = html;
+
+  $('ack-declined-text').innerHTML = d.declined.length
+    ? 'I acknowledge that the ' + d.declined.length + ' product' + (d.declined.length === 1 ? '' : 's') +
+      ' listed above as declined ' + (d.declined.length === 1 ? 'was' : 'were') + ' offered to me and that I am declining ' +
+      (d.declined.length === 1 ? 'it' : 'them') + ' at this time.'
+    : 'I confirm I was offered every product on the menu and have chosen to accept all of them.';
+
+  if (!$('sigDate').value) $('sigDate').value = new Date().toISOString().slice(0, 10);
+  if (!$('sigName').value) $('sigName').value = state.deal.customerName;
+}
+
+function d0(v) { return FI.num(v); }
+function recap(label, amount) {
+  return '<tr><td>' + label + '</td><td class="num">' + (amount < 0 ? '&minus;' + fmt(Math.abs(amount)) : fmt(amount)) + '</td></tr>';
+}
+
+function confirmSelections() {
+  var err = $('review-err');
+  var name = $('sigName').value.trim();
+  var problems = [];
+  if (!$('ack-optional').checked) problems.push('confirm you understand these products are optional');
+  if (!$('ack-declined').checked) problems.push('acknowledge the products you declined');
+  if (!name) problems.push('type your full name');
+
+  if (problems.length) {
+    err.innerHTML = 'Before continuing, please ' + problems.join(', ') + '.';
+    err.classList.remove('hidden');
+    return;
+  }
+  err.classList.add('hidden');
+  state.signature = { name: name, date: $('sigDate').value || new Date().toISOString().slice(0, 10) };
+  go('done');
+}
+
+/* ---- step 4: confirmation ---- */
+function renderDone() {
+  var d = currentDeal();
+  var pkg = state.packageId ? FI.findPackage(state.packageId) : null;
+  $('done-card').innerHTML =
+    '<div style="text-align:center;margin-bottom:22px;">' +
+      '<div class="col-tag">' + (pkg ? pkg.name + ' Package' : 'Custom Selection') + '</div>' +
+      '<div style="font-family:\'Cormorant Garamond\',serif;font-size:40px;color:var(--ink);line-height:1.15;">' +
+        fmt(d.payment) + '<small style="font-size:14px;font-family:\'DM Sans\',sans-serif;color:var(--ink3);">/mo</small></div>' +
+      '<div class="hint">' + state.deal.term + ' months at ' + state.deal.apr + '% &middot; amount financed ' + fmt(d.amountFinanced) + '</div>' +
+    '</div>' +
+    '<table><thead><tr><th>Accepted products</th><th class="num">Price</th></tr></thead><tbody>' +
+      (d.items.map(function (it) {
+        return '<tr><td>' + it.name + '<br><span class="hint">' + it.coverage + '</span></td><td class="num">' + fmt(it.price) + '</td></tr>';
+      }).join('') || '<tr><td colspan="2" class="hint">None &mdash; all optional products declined.</td></tr>') +
+      (d.discount > 0 ? '<tr><td>Package savings</td><td class="num">&minus;' + fmt(d.discount) + '</td></tr>' : '') +
+      '<tr class="total"><td>Total optional products</td><td class="num">' + fmt(d.productsNet) + '</td></tr>' +
+    '</tbody></table>' +
+    (d.declined.length ? '<p class="hint" style="margin-top:12px;">Declined: ' + d.declined.map(function (x) { return x.name; }).join(', ') + '.</p>' : '') +
+    '<div style="margin-top:28px;display:flex;gap:32px;flex-wrap:wrap;">' +
+      '<div style="flex:2;min-width:220px;"><div class="col-tag">Confirmed by</div><div class="sig">' + esc(state.signature.name) + '</div></div>' +
+      '<div style="flex:1;min-width:140px;"><div class="col-tag">Date</div><div class="sig">' + esc(state.signature.date) + '</div></div>' +
+    '</div>' +
+    '<p class="hint" style="margin-top:18px;">This summary records the products offered, accepted and declined. It is not a contract. Coverage begins only when the applicable contracts are signed and funded.</p>';
+}
+
+function summaryText() {
+  var d = currentDeal();
+  var pkg = state.packageId ? FI.findPackage(state.packageId) : null;
+  var L = [];
+  L.push('PROTECTION PLAN SUMMARY');
+  L.push('=======================');
+  L.push('Customer:  ' + state.deal.customerName);
+  if (state.deal.vehicle) L.push('Vehicle:   ' + state.deal.vehicle);
+  if (state.deal.stockNo) L.push('Stock no:  ' + state.deal.stockNo);
+  L.push('Date:      ' + (state.signature.date || ''));
+  L.push('Plan:      ' + (pkg ? pkg.name + ' Package' : 'Custom selection'));
+  L.push('');
+  L.push('ACCEPTED');
+  if (d.items.length) {
+    d.items.forEach(function (it) {
+      L.push('  - ' + it.name + ' (' + it.coverage + ')  ' + fmt(it.price) +
+        '  [' + fmt(FI.monthlyCostOf(state.deal, it.price)) + '/mo]');
+    });
+  } else { L.push('  (none)'); }
+  if (d.discount > 0) L.push('  Package savings: -' + fmt(d.discount));
+  L.push('  Total products: ' + fmt(d.productsNet));
+  L.push('');
+  L.push('DECLINED');
+  L.push(d.declined.length ? d.declined.map(function (x) { return '  - ' + x.name; }).join('\n') : '  (none)');
+  L.push('');
+  L.push('DEAL RECAP');
+  L.push('  Selling price ......... ' + fmt(state.deal.price));
+  L.push('  Fees .................. ' + fmt(d.fees));
+  L.push('  Sales tax ............. ' + fmt(d.salesTax));
+  L.push('  Products .............. ' + fmt(d.productsNet));
+  L.push('  Cash down ............. -' + fmt(state.deal.cashDown));
+  L.push('  Rebates ............... -' + fmt(state.deal.rebate));
+  L.push('  Net trade equity ...... -' + fmt(d.netTrade));
+  L.push('  Amount financed ....... ' + fmt(d.amountFinanced));
+  L.push('  Term / APR ............ ' + state.deal.term + ' mo @ ' + state.deal.apr + '%');
+  L.push('  Payment without options ' + fmt(d.basePayment) + '/mo');
+  L.push('  Payment ............... ' + fmt(d.payment) + '/mo (+' + fmt(d.paymentDelta) + '/mo)');
+  L.push('  Total of payments ..... ' + fmt(d.totalOfPayments));
+  L.push('');
+  L.push('Confirmed by: ' + state.signature.name + '   Date: ' + state.signature.date);
+  L.push('');
+  L.push('All products are optional and are not required to purchase or finance');
+  L.push('the vehicle. Figures are estimates and are not a contract.');
+  return L.join('\n');
+}
+
+function download() {
+  var blob = new Blob([summaryText()], { type: 'text/plain;charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  var who = (state.deal.customerName || 'customer').replace(/[^a-z0-9]+/gi, '-').toLowerCase();
+  a.href = url; a.download = 'protection-plan-' + who + '.txt';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function () { URL.revokeObjectURL(url); }, 0);
+}
+
+var SAMPLE = {
+  customerName: 'Jane Smith', vehicle: '2026 Toyota Camry XSE', stockNo: 'A24187',
+  price: 34500, cashDown: 3000, rebate: 500, tradeAllowance: 9000, tradePayoff: 6500,
+  apr: 7.49, term: 72, taxRate: 6.25, docFee: 399, otherFees: 425,
+  tradeTaxCredit: true, taxProducts: false
+};
+
+function restart() {
+  try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+  state.deal = JSON.parse(JSON.stringify({
+    customerName: '', vehicle: '', stockNo: '',
+    price: 0, cashDown: 0, rebate: 0, tradeAllowance: 0, tradePayoff: 0,
+    apr: 0, term: 72, taxRate: 0, docFee: 0, otherFees: 0,
+    tradeTaxCredit: true, taxProducts: false
+  }));
+  state.mode = 'package'; state.packageId = null; state.selections = {};
+  state.customOpen = false; state.signature = { name: '', date: '' };
+  ['ack-optional', 'ack-declined'].forEach(function (id) { $(id).checked = false; });
+  $('sigName').value = ''; $('sigDate').value = '';
+  writeDealForm();
+  go('deal');
+}
+
+/* ---- wiring ---- */
+function init() {
+  restore();
+  writeDealForm();
+
+  $('btn-sample').addEventListener('click', function () {
+    for (var k in SAMPLE) state.deal[k] = SAMPLE[k];
+    writeDealForm();
+    $('deal-err').classList.add('hidden');
+  });
+
+  $('btn-to-menu').addEventListener('click', function () {
+    if (!validateDeal()) return;
+    if (!state.packageId && !FI.lines(state.selections).length) selectPackage('gold');
+    go('menu');
+  });
+
+  $('btn-back-deal').addEventListener('click', function () { go('deal'); });
+  $('btn-back-menu').addEventListener('click', function () { go('menu'); });
+
+  $('btn-toggle-custom').addEventListener('click', function () {
+    state.customOpen = !state.customOpen;
+    renderMenu();
+    if (state.customOpen) $('custom-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  $('btn-to-review').addEventListener('click', function () { go('review'); });
+  $('btn-confirm').addEventListener('click', confirmSelections);
+  $('btn-print').addEventListener('click', function () { window.print(); });
+  $('btn-download').addEventListener('click', download);
+  $('btn-restart').addEventListener('click', restart);
+
+  /* Re-price live if the deal is edited after the menu has been built. */
+  NUM_FIELDS.concat(TEXT_FIELDS).forEach(function (f) {
+    $(f).addEventListener('input', function () { readDealForm(); save(); });
+  });
+  CHK_FIELDS.forEach(function (f) { $(f).addEventListener('change', function () { readDealForm(); save(); }); });
+  $('term').addEventListener('change', function () { readDealForm(); save(); });
+
+  go(state.step);
+
+  if (location.search.indexOf('selftest') >= 0) selftest();
+}
+
+/* ---- self-test: open fi-menu.html?selftest=1 ---- */
+function selftest() {
+  var results = [];
+  function ok(name, cond, got) { results.push({ name: name, pass: !!cond, got: got }); }
+  var r2 = FI.round2;
+
+  ok('amortization 25000 @6%/60mo = 483.32', FI.monthlyPayment(25000, 6, 60) === 483.32, FI.monthlyPayment(25000, 6, 60));
+  ok('zero APR divides evenly', FI.monthlyPayment(30000, 0, 72) === 416.67, FI.monthlyPayment(30000, 0, 72));
+  ok('no principal, no payment', FI.monthlyPayment(0, 7, 60) === 0, FI.monthlyPayment(0, 7, 60));
+  ok('negative principal clamps to 0', FI.monthlyPayment(-500, 7, 60) === 0, FI.monthlyPayment(-500, 7, 60));
+
+  var deal = { price: 30000, cashDown: 0, rebate: 0, tradeAllowance: 0, tradePayoff: 0,
+               apr: 6, term: 60, taxRate: 0, docFee: 0, otherFees: 0, tradeTaxCredit: true, taxProducts: false };
+  var empty = FI.compute(deal, {}, 0);
+  ok('bare deal finances the price', empty.amountFinanced === 30000, empty.amountFinanced);
+
+  var one = FI.compute(deal, { gap: 'gap1' }, 0);
+  ok('product adds its price to the amount financed', one.amountFinanced === 30895, one.amountFinanced);
+  ok('payment delta equals the product\'s standalone monthly cost',
+     one.paymentDelta === FI.monthlyCostOf(deal, 895), one.paymentDelta + ' vs ' + FI.monthlyCostOf(deal, 895));
+
+  var disc = FI.compute(deal, { gap: 'gap1', vsc: 'vsc60' }, 10);
+  ok('bundle discount applied', disc.discount === r2(2890 * 0.10) && disc.productsNet === r2(2890 * 0.90), disc.productsNet);
+
+  var taxed = FI.compute({ price: 30000, cashDown: 0, rebate: 0, tradeAllowance: 10000, tradePayoff: 0,
+                           apr: 6, term: 60, taxRate: 10, docFee: 0, otherFees: 0,
+                           tradeTaxCredit: true, taxProducts: false }, {}, 0);
+  ok('trade tax credit reduces the taxable base', taxed.taxOnVehicle === 2000, taxed.taxOnVehicle);
+
+  var noCredit = FI.compute({ price: 30000, cashDown: 0, rebate: 0, tradeAllowance: 10000, tradePayoff: 0,
+                              apr: 6, term: 60, taxRate: 10, docFee: 0, otherFees: 0,
+                              tradeTaxCredit: false, taxProducts: false }, {}, 0);
+  ok('without the credit, tax is on the full price', noCredit.taxOnVehicle === 3000, noCredit.taxOnVehicle);
+
+  var upside = FI.compute({ price: 20000, cashDown: 0, rebate: 0, tradeAllowance: 5000, tradePayoff: 9000,
+                            apr: 6, term: 60, taxRate: 0, docFee: 0, otherFees: 0,
+                            tradeTaxCredit: true, taxProducts: false }, {}, 0);
+  ok('negative equity rolls into the loan', upside.amountFinanced === 24000, upside.amountFinanced);
+
+  var huge = FI.compute({ price: 10000, cashDown: 50000, rebate: 0, tradeAllowance: 0, tradePayoff: 0,
+                          apr: 6, term: 60, taxRate: 0, docFee: 0, otherFees: 0,
+                          tradeTaxCredit: true, taxProducts: false }, {}, 0);
+  ok('over-payment never finances a negative amount', huge.amountFinanced === 0 && huge.payment === 0, huge.amountFinanced);
+
+  var pt = FI.compute({ price: 0, cashDown: 0, rebate: 0, tradeAllowance: 0, tradePayoff: 0,
+                        apr: 6, term: 60, taxRate: 10, docFee: 0, otherFees: 0,
+                        tradeTaxCredit: true, taxProducts: true }, { gap: 'gap1' }, 0);
+  ok('taxable products are taxed', pt.taxOnProducts === 89.5 && pt.amountFinanced === 984.5, pt.amountFinanced);
+
+  ok('every package references real products and variants', PACKAGES.every(function (pkg) {
+    return Object.keys(pkg.items).every(function (pid) {
+      return !!FI.findVariant(FI.findProduct(pid), pkg.items[pid]);
+    });
+  }), 'catalog integrity');
+
+  ok('declined + accepted covers the whole catalog', (function () {
+    var s = { gap: 'gap1', vsc: 'vsc36' };
+    return FI.lines(s).length + FI.declined(s).length === PRODUCTS.length;
+  })(), PRODUCTS.length);
+
+  var passed = results.filter(function (r) { return r.pass; }).length;
+  $('selftest').innerHTML = '<div class="card" style="margin-top:24px;"><h2>Self-test</h2>' +
+    '<p class="hint" style="margin-bottom:12px;">' + passed + ' of ' + results.length + ' checks passed.</p>' +
+    '<table><tbody>' + results.map(function (r) {
+      return '<tr><td>' + r.name + '</td><td class="num" style="color:' + (r.pass ? 'var(--teal)' : 'var(--red)') + '">' +
+        (r.pass ? 'PASS' : 'FAIL &mdash; ' + r.got) + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
